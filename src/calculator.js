@@ -8,6 +8,11 @@
  *   multiply (*)  - multiplicação
  *   divide (/)    - divisão (erro em caso de divisão por zero)
  *
+ * Funções adicionais (disponíveis via módulo; ainda não na CLI):
+ *   modulo        - resto da divisão (erro em caso de módulo por zero)
+ *   power         - potenciação (base elevada a exponent)
+ *   squareRoot    - raiz quadrada (erro para números negativos)
+ *
  * Uso: node src/calculator.js <operação> <a> <b>
  * Ex.: node src/calculator.js add 2 3
  */
@@ -33,6 +38,27 @@ function division(a, b) {
     throw new Error('Divisão por zero não é permitida.');
   }
   return a / b;
+}
+
+/** Módulo: retorna o resto da divisão de a por b; lança erro se b for zero. */
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Módulo por zero não é permitido.');
+  }
+  return a % b;
+}
+
+/** Potenciação: retorna base elevada a exponent. */
+function power(base, exponent) {
+  return base ** exponent;
+}
+
+/** Raiz quadrada: retorna a raiz quadrada de n; lança erro se n for negativo. */
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Raiz quadrada de número negativo não é permitida.');
+  }
+  return Math.sqrt(n);
 }
 
 const operations = {
@@ -71,4 +97,7 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { addition, subtraction, multiplication, division };
+module.exports = {
+  addition, subtraction, multiplication, division,
+  modulo, power, squareRoot,
+};
