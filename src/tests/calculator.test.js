@@ -1,11 +1,11 @@
 const { spawnSync } = require('child_process');
 const path = require('path');
-const { add, subtract, multiply, divide } = require('../calculator');
+const { addition, subtraction, multiplication, division } = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'calculator.js');
 const run = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8' });
 
-describe('add', () => {
+describe('addition', () => {
   test.each([
     [2, 3, 5],
     [-2, -3, -5],
@@ -13,15 +13,15 @@ describe('add', () => {
     [0, 0, 0],
     [1.5, 2.25, 3.75],
   ])('%p + %p = %p', (a, b, expected) => {
-    expect(add(a, b)).toBe(expected);
+    expect(addition(a, b)).toBe(expected);
   });
 
   test('lida com ponto flutuante', () => {
-    expect(add(0.1, 0.2)).toBeCloseTo(0.3);
+    expect(addition(0.1, 0.2)).toBeCloseTo(0.3);
   });
 });
 
-describe('subtract', () => {
+describe('subtraction', () => {
   test.each([
     [10, 4, 6],
     [4, 10, -6],
@@ -29,11 +29,11 @@ describe('subtract', () => {
     [5, 0, 5],
     [0.5, 0.25, 0.25],
   ])('%p - %p = %p', (a, b, expected) => {
-    expect(subtract(a, b)).toBe(expected);
+    expect(subtraction(a, b)).toBe(expected);
   });
 });
 
-describe('multiply', () => {
+describe('multiplication', () => {
   test.each([
     [45, 2, 90],
     [-3, 4, -12],
@@ -41,11 +41,11 @@ describe('multiply', () => {
     [7, 0, 0],
     [1.5, 2, 3],
   ])('%p * %p = %p', (a, b, expected) => {
-    expect(multiply(a, b)).toBe(expected);
+    expect(multiplication(a, b)).toBe(expected);
   });
 });
 
-describe('divide', () => {
+describe('division', () => {
   test.each([
     [20, 5, 4],
     [-10, 2, -5],
@@ -53,12 +53,12 @@ describe('divide', () => {
     [0, 5, 0],
     [1, 4, 0.25],
   ])('%p / %p = %p', (a, b, expected) => {
-    expect(divide(a, b)).toBe(expected);
+    expect(division(a, b)).toBe(expected);
   });
 
   test('divisão por zero lança erro', () => {
-    expect(() => divide(5, 0)).toThrow('Divisão por zero não é permitida.');
-    expect(() => divide(0, 0)).toThrow();
+    expect(() => division(5, 0)).toThrow('Divisão por zero não é permitida.');
+    expect(() => division(0, 0)).toThrow();
   });
 });
 
